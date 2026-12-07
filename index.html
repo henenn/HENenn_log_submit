@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HENenn 縁ログ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="header__inner">
+      <h1 class="logo"><span class="logo__brand">HENenn</span> 縁ログ</h1>
+      <nav class="gnav">
+        <button class="gnav__btn is-active" data-view="people">👤 人 <span class="gnav__count" id="peopleCount">0</span></button>
+        <button class="gnav__btn" data-view="companies">🏢 会社 <span class="gnav__count" id="companyCount">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ===== 人の画面 ===== -->
+    <section class="view is-active" id="view-people">
+      <div class="toolbar">
+        <input type="search" id="peopleSearch" class="toolbar__search" placeholder="名前・会社名・タグ・メモで絞り込み">
+        <button class="btn btn--ghost" id="exportCsv">⬇ CSV</button>
+        <button class="btn btn--primary" id="addContact">＋ 名刺を追加</button>
+      </div>
+      <div class="layout">
+        <ul class="card-list" id="peopleList"></ul>
+        <section class="detail" id="personDetail">
+          <div class="placeholder"><p>👤</p><p>人を選ぶと、ここに詳細が表示されます</p></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===== 会社の画面 ===== -->
+    <section class="view" id="view-companies">
+      <div class="toolbar">
+        <input type="search" id="companySearch" class="toolbar__search" placeholder="会社名・所在地で絞り込み">
+      </div>
+      <div class="layout">
+        <ul class="card-list" id="companyList"></ul>
+        <section class="detail" id="companyDetail">
+          <div class="placeholder"><p>🏢</p><p>名刺に会社を紐づけると、ここに会社カルテが保存されます</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">会社情報の出典：gBizINFO（経済産業省）のデータを加工して作成</footer>
+
+  <!-- ===== 名刺フォーム ===== -->
+  <div class="modal" id="contactModal">
+    <form class="modal__box modal__box--wide" id="contactForm">
+      <h2 id="contactFormTitle">名刺を追加</h2>
+
+      <div class="form-grid">
+        <label class="field"><span>氏名 <em>必須</em></span><input name="name" required></label>
+        <label class="field"><span>ふりがな</span><input name="kana"></label>
+
+        <div class="field field--full company-field">
+          <span>会社名</span>
+          <div class="company-field__row">
+            <input name="company_name" id="companyNameInput" placeholder="名刺に書かれた会社名">
+            <select id="companyPref">
+              <option value="">全国</option>
+              <option value="04" selected>宮城県</option>
+              <option value="02">青森県</option><option value="03">岩手県</option>
+              <option value="05">秋田県</option><option value="06">山形県</option>
+              <option value="07">福島県</option><option value="13">東京都</option>
+            </select>
+            <button type="button" class="btn btn--ghost" id="findCompany">🔍 gBizINFOで探す</button>
+          </div>
+          <div class="linked" id="linkedCompany"></div>
+          <ul class="pick-list" id="companyCandidates"></ul>
+        </div>
+
+        <label class="field"><span>部署</span><input name="department"></label>
+        <label class="field"><span>役職</span><input name="title"></label>
+        <label class="field"><span>メール</span><input name="email" type="email"></label>
+        <label class="field"><span>電話</span><input name="phone" type="tel"></label>
+        <label class="field"><span>携帯</span><input name="mobile" type="tel"></label>
+        <label class="field"><span>Webサイト・SNS</span><input name="url"></label>
+        <label class="field field--full"><span>住所</span><input name="address"></label>
+        <label class="field"><span>出会った日</span><input name="met_date" type="date"></label>
+        <label class="field"><span>出会った場所・きっかけ</span><input name="met_place" placeholder="例：商工会議所セミナー"></label>
+        <label class="field field--full"><span>タグ（カンマ区切り）</span><input name="tags" placeholder="例：補助金, 製造業, 紹介元"></label>
+        <label class="field field--full"><span>メモ</span><textarea name="note" rows="3" placeholder="人柄、話した内容、関心ごとなど"></textarea></label>
+      </div>
+
+      <p class="form-status" id="formStatus"></p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" data-close>キャンセル</button>
+        <button type="submit" class="btn btn--primary" id="saveContact">保存</button>
+      </div>
+    </form>
+  </div>
+
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
